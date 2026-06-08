@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadline Dash: Sprint to Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section id="startScreen" class="start-screen">
+      <div class="scanline"></div>
+      <div class="start-panel">
+        <p class="course-code">COM0463 IT Project Management</p>
+        <h1>Deadline Dash: Sprint to Delivery</h1>
+        <p class="student">Student: Eren Çalışkan - 1900005324</p>
+        <div class="menu-actions">
+          <label class="track-picker">
+            Campaign Track
+            <select id="trackSelect" aria-label="Campaign track selector"></select>
+          </label>
+          <button id="startButton" type="button">Start Track</button>
+          <button id="dailyButton" type="button">Daily Sprint</button>
+          <button id="randomTestButton" type="button">Run NFR Random Test</button>
+          <button id="resetButton" type="button">Reset</button>
+        </div>
+        <div id="randomTestResult" class="nfr-result" aria-live="polite"></div>
+        <div class="start-info">
+          <section>
+            <h2>How to Play</h2>
+            <ul>
+              <li>Click Start Track</li>
+              <li>Click tasks only after dependencies are complete</li>
+              <li>Gold tasks are critical path tasks</li>
+              <li>Green buffer means float</li>
+              <li>Wrong order causes dependency violation and delay</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Learning Objective</h2>
+            <p>This game teaches project scheduling, task dependencies, float, and Critical Path Method for COM0463 IT Project Management.</p>
+          </section>
+          <section>
+            <h2>Proposal Compliance</h2>
+            <ul>
+              <li>12 project tracks</li>
+              <li>CPM critical path system</li>
+              <li>Dependency violation detection</li>
+              <li>Float visualisation</li>
+              <li>Daily Sprint seeded 3-track run</li>
+              <li>Post-track post-mortem</li>
+              <li>PERFECT / EARLY / LATE timing</li>
+              <li>Sound feedback</li>
+              <li>Local leaderboard</li>
+              <li>Randomised float values</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <header class="game-header">
+        <div>
+          <p class="course-code">COM0463 IT Project Management</p>
+          <h2>Deadline Dash: Sprint to Delivery</h2>
+        </div>
+        <button id="resetGameButton" type="button">Reset</button>
+      </header>
+
+      <section id="previewPanel" class="preview-panel hidden" aria-live="polite"></section>
+
+      <section class="dashboard" aria-label="Game dashboard">
+        <div class="stat">
+          <span>Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="stat">
+          <span>XP</span>
+          <strong id="xpValue">0</strong>
+        </div>
+        <div class="stat">
+          <span>Total Delay</span>
+          <strong id="delayValue">0 days</strong>
+        </div>
+        <div class="stat">
+          <span>Dependency Violations</span>
+          <strong id="violationValue">0</strong>
+        </div>
+        <div class="stat">
+          <span>Completed Tasks</span>
+          <strong id="completedValue">0/6</strong>
+        </div>
+        <div class="stat">
+          <span>Current Mode</span>
+          <strong id="modeValue">Track</strong>
+        </div>
+        <div class="stat">
+          <span>Timing</span>
+          <strong id="timingValue">P0 E0 L0</strong>
+        </div>
+        <div class="stat">
+          <span>Badges</span>
+          <strong id="badgeValue">0</strong>
+        </div>
+        <div class="stat">
+          <span>Campaign Progress</span>
+          <strong id="campaignProgressValue">0/12</strong>
+        </div>
+        <div class="stat">
+          <span>Campaign Total Score</span>
+          <strong id="campaignScoreValue">0</strong>
+        </div>
+      </section>
+
+      <section class="canvas-wrap">
+        <p class="instructions">
+          Click tasks only after their dependencies are complete. Critical path tasks are gold. Float tasks have green buffer.
+        </p>
+        <canvas id="gameCanvas" width="1120" height="620" aria-label="Deadline Dash game board"></canvas>
+        <div id="feedback" class="feedback">Click tasks only after dependencies are complete.</div>
+      </section>
+
+      <section id="postMortem" class="post-mortem hidden" aria-live="polite"></section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
